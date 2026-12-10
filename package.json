@@ -1,6 +1,7 @@
 {
   "name": "recurve",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "description": "Recurve monorepo: marketing site, dApp, docs, indexer API, fund runner.",
   "engines": {

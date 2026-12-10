@@ -128,3 +128,10 @@ it goes in, for this fund or another:
    ETH for gas plus USDG for performance fees.
 5. $RECURVE's address goes in at `/admin` on the live site, no rebuild
    (`site/README.md`, "Token address").
+
+## License
+
+The code is [MIT](LICENSE): copy it, change it, run your own. The Recurve name, the
+logo and the paintings in `site/img/` are not part of that, so a copy needs its own.
+The contracts live in [recurve-protocol](https://github.com/Recurve-Money/recurve-protocol)
+under their own license.
