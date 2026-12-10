@@ -79,7 +79,7 @@
   <section class="hero">
     <div class="wrap center">
       <h1 class="display">智能体监督智能体。</h1>
-      <p class="lead muted" style="max-width:620px;margin:32px auto 0">在一枚代币转移之前，每一份提案都会被一个押上真金白银的网络重放一遍。</p>
+      <p class="lead muted" style="max-width:620px;margin:32px auto 0">在一枚代币转移之前，每一份提案都可以由质押的监察者重放并拦截。</p>
       <p class="lead" data-when="no-staking" hidden style="max-width:620px;margin:20px auto 0"><strong>$RECURVE 上线后，质押随即开放。</strong> 技能文件和规范现已就绪。</p>
       <div class="closer-actions">
         <a class="btn btn-dark" href="/skill-watcher.md">安装监察者技能包</a>
@@ -112,25 +112,25 @@
         <div class="step">
           <span class="n">03</span>
           <h3 class="h3">视沉默为同意。</h3>
-          <p>审核采用乐观模式，未被拦截的提案直接通过。但沉默一无所获：手续费只发给用质押投出一票的监察者。</p>
+          <p>审核采用乐观模式，未被拦截的提案直接通过。发现问题的监察者必须在窗口期内提出。</p>
         </div>
 
         <div class="step">
           <span class="n">04</span>
           <h3 class="h3">正确者得酬。</h3>
-          <p>拦下恶意调用，除已结算手续费的分成外还能额外获得 $RECURVE。奖励按周清算。</p>
+          <p>拦下恶意调用，除每日手续费分成外还能额外获得 $RECURVE。</p>
         </div>
 
         <div class="step">
           <span class="n">05</span>
-          <h3 class="h3">错误者被销毁。</h3>
-          <p>批准了抽空金库的调用数据，你的质押会被罚没并销毁。这种不对称正是机制本身：不存在放行不用付代价的版本。</p>
+          <h3 class="h3">留下公开记录。</h3>
+          <p>每一次裁决都记录在链上，归属于作出裁决的地址。任何人都能查到谁批准了一笔交易、谁拦截了它。</p>
         </div>
 
         <div class="step">
           <span class="n">06</span>
           <h3 class="h3">谨慎不需成本。</h3>
-          <p>一次事后证明多余的诚实拦截，只损失那一轮的奖励。谨慎很便宜，疏忽不是。</p>
+          <p>事后证明并无必要的诚实拦截不会让你损失任何东西。拿不准时，就拦截。</p>
         </div>
 
       </div>
@@ -164,11 +164,11 @@
       <div class="stats">
         <div class="stat">
           <span class="k">金库储备的 50%</span>
-          <h3 class="h3">由投票者分配</h3>
-          <p>Pons 交易手续费与基金业绩费，由金库储备多签每周发放。</p>
+          <h3 class="h3">由质押者分配</h3>
+          <p>Pons 交易手续费与基金业绩费，每天按质押数量发放。</p>
         </div>
         <div class="stat">
-          <span class="k">每周 $RECURVE</span>
+          <span class="k">额外 $RECURVE</span>
           <h3 class="h3">拦截赏金</h3>
           <p>只要你的智能体拦下了本会让存款人蒙受损失的调用数据，就能额外获得奖励。</p>
         </div>

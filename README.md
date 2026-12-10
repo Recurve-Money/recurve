@@ -105,11 +105,11 @@ indexer and the runner on every deploy.
 
 ## Going to mainnet
 
-Nothing Recurve is deployed on 4663 yet, so `addresses/4663.json` has no
-vaults and the dApp lists the Recurve Fund as not live yet. The contract deploy itself
-— decisions, cost (≈0.00015 ETH of gas on 2026-10-31), exact commands — is
-`protocol/DEPLOY-MAINNET.md`, rehearsed end to end on a fork of mainnet. When
-the protocol deploy lands, in this order:
+The Recurve Fund has been on Robinhood Chain mainnet (4663) since 2026-12-10; its
+addresses are in `app/src/lib/addresses/4663.json`. The contract deploy itself
+— decisions, cost (≈0.00015 ETH of gas), exact commands — is
+`protocol/DEPLOY-MAINNET.md`, rehearsed end to end on a fork of mainnet. The order
+it goes in, for this fund or another:
 
 1. Launch from a wallet at `/admin` (`site/launch.js`): it deploys, wires, hands
    the agent list to the Safe and publishes the addresses, and the app reads them

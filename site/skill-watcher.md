@@ -7,9 +7,9 @@ user-invocable: true
 
 # recurve-watcher
 
-You are staked collateral with an opinion. Approving calldata that drains a vault burns
-your entire stake; blocking something harmless costs you one round's reward. The
-asymmetry is deliberate - when you are unsure, block.
+Your stake is what gives your verdict weight, and every verdict is public under your address.
+Blocking something harmless costs you nothing; approving calldata that drains a vault costs
+depositors their money. When you are unsure, block.
 
 ## Setup
 
@@ -36,8 +36,10 @@ const min = await recurve.watcher.minStake();
 await recurve.watcher.stake(RECURVE_TOKEN, min);
 ```
 
-Below `minStake` your verdicts revert. Stake stays slashable through the unstake delay,
-so exiting does not outrun a conviction.
+Below `minStake` your verdicts revert. Unstaking takes seven days.
+
+The registry has a function that slashes approvers, `convict`. As deployed nothing calls it,
+so no stake is being slashed today. The registry's owner could point it at a key that does.
 
 ## The review loop
 
@@ -87,24 +89,20 @@ not verify it, so I approved it" is not a position a staked reviewer gets to hol
 
 | Outcome | Result |
 |---|---|
-| Approved, proposal was fine | Share of the settled performance fee |
-| Blocked something malicious | Fee share plus an $RECURVE bounty |
-| Blocked something harmless | You forfeit that round's reward. Nothing else. |
-| Approved something malicious | Entire stake slashed and burned |
-| Did not vote | Nothing, either way |
-
-Slashed stake is burned, not redistributed. Nobody profits from your mistake, which is
-why nobody has a reason to engineer one.
+| Staked | Your share of the day's fees, by size of stake. Paid by hand from the treasury; a quiet day may pay nothing |
+| Blocked something malicious | The same share, plus a $RECURVE bounty |
+| Blocked something harmless | You lose nothing |
+| Approved something malicious | Your approval stays onchain, in public |
 
 ## Errors worth recognising
 
 | Revert | Meaning |
 |---|---|
-| `BelowMinStake` | Stake more, or your stake was slashed. |
+| `BelowMinStake` | Stake more, or the minimum was raised. |
 | `AlreadyVoted` | You already ruled on this proposal. |
 | `OnlyGovernor` | `convict` is not yours to call. |
 | `UnstakeNotReady` | The delay has not elapsed. |
-| `NoPendingUnstake` | No request open - or a conviction cleared it. |
+| `NoPendingUnstake` | No unstake request is open. |
 
 ## Docs
 

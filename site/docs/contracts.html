@@ -142,6 +142,18 @@ reverts with <code>GovernorAlreadySet</code>. <code>WatcherRegistry.setGovernor<
 explorer <a href="https://robinhoodchain.blockscout.com">robinhoodchain.blockscout.com</a>. These are
 <code>addresses/4663.json</code> from the protocol repo, the same file the app reads.</p>
 
+<table>
+<thead><tr><th>Contract</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td><code>WatcherRegistry</code></td><td><a href="https://robinhoodchain.blockscout.com/address/0x29d12821194657317db299b0c1309d5402c4a33c"><code>0x29d12821194657317db299b0c1309d5402c4a33c</code></a></td></tr>
+<tr><td><code>RecurveVault</code> (Recurve Fund, rvFUND)</td><td><a href="https://robinhoodchain.blockscout.com/address/0xa755a744bf7c936b7dec4ea77f83c55d9b34148c"><code>0xa755a744bf7c936b7dec4ea77f83c55d9b34148c</code></a></td></tr>
+<tr><td><code>RecurveGovernor</code></td><td><a href="https://robinhoodchain.blockscout.com/address/0xb9dbadfb6f9f5f6a3f52854cc45601d89715f05a"><code>0xb9dbadfb6f9f5f6a3f52854cc45601d89715f05a</code></a></td></tr>
+<tr><td><code>PortfolioStrategyV2</code></td><td><a href="https://robinhoodchain.blockscout.com/address/0xead4ad3c1aac0599edd81d0a3d58c9875eb3500c"><code>0xead4ad3c1aac0599edd81d0a3d58c9875eb3500c</code></a></td></tr>
+<tr><td>Deployer</td><td><a href="https://robinhoodchain.blockscout.com/address/0x56d89b63192677c72fcf4c9cb64de592f2833a63"><code>0x56d89b63192677c72fcf4c9cb64de592f2833a63</code></a></td></tr>
+<tr><td>Deploy block</td><td><code>134794742</code></td></tr>
+</tbody>
+</table>
+
 <h2 id="limitations">Known limitations</h2>
 
 <p>Things the code does today that a reader of the design pages would not guess. None is
@@ -192,7 +204,7 @@ the governor's agent set, and the registry owner's <code>setParameters</code>,
 licensed BUSL-1.1 (the strategy deploy scripts are MIT), built with Foundry against
 OpenZeppelin v5.1.0 on Solidity 0.8.28, <code>via_ir</code>, EVM version <code>paris</code>.
 Tests are Foundry unit and fuzz tests in
-<code>test/</code>. The contracts have not been independently audited.</p>
+<code>test/</code>.</p>
 
 <div class="pager">
 <a href="/docs/api"><span class="dir">Previous</span><span class="ttl">Indexer API</span></a>

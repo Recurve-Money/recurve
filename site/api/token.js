@@ -76,7 +76,10 @@ async function read(req, res) {
     // A short cache: a publish reaches every visitor within half a minute.
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=20, stale-while-revalidate=10");
     const view = token ? publicView(token) : {address: null};
-    return res.status(200).json(deployment ? {...view, deployment} : view);
+    if (!deployment) return res.status(200).json(view);
+    // The owner keeps the treasury's address off the site; only /admin gets it.
+    const {treasury, ...shown} = deployment;
+    return res.status(200).json({...view, deployment: shown});
   } catch {
     // Storage unreachable: no answer beats a stale one. The page falls back
     // to its not-launched state.

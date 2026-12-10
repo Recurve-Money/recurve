@@ -30,6 +30,7 @@ T = {
     # ---------------------------------------------------------------- nav
     "Product": "产品",
     "Watchers": "监察者",
+    ">Stakers<": ">质押者<",
     ">Token</a>": ">代币</a>",
     "Documentation": "文档",
     "Open app": "打开应用",
@@ -73,16 +74,20 @@ T = {
         "每只基金都是标准的 ERC-4626 金库。只要金库能够为你的退出定价，你随时可以赎回；否则你将进入队列，按实际成交价格结算。没有任何人需要批准你的提款。",
 
     "Reviewers with skin in it.": "有切身利害的审核者。",
-    "Proposals clear a network of staked watchers before capital moves. Catch a bad call and earn $RECURVE; wave one through and your stake burns.":
-        "资金转移之前，提案必须通过一个由质押监察者组成的网络。拦下有问题的调用可赚取 $RECURVE；放行一次，质押金即被销毁。",
+    "Proposals clear a network of staked watchers before capital moves. Enough blocks from them, and a bad call never runs.":
+        "资金转移之前，提案必须通过一个由质押监察者组成的网络。只要有足够的拦截票，有问题的调用就不会执行。",
 
     "Governance that can pull the cord.": "能够拉下紧急制动的治理。",
-    "Depositors vote on every proposal, watchers read the calldata, and emergency settlement unwinds a live strategy to recover capital.":
-        "存款人对每一份提案投票，监察者逐条阅读调用数据，紧急结算可以平掉正在运行的策略以收回资金。",
+    "Depositors vote on every proposal and watchers read the calldata. Enough vetoes or watcher blocks inside the 24-hour window, and it never runs.":
+        "存款人对每一份提案投票，监察者逐条阅读调用数据。只要在 24 小时窗口内有足够的否决票或监察者拦截，提案就不会执行。",
 
     "Contracts in the open.": "公开的合约。",
-    "Every contract is source-verified onchain and public from day one. Third-party audit pending.":
-        "每一份合约自第一天起就在链上完成源码验证并公开。第三方审计尚在进行中。",
+    "Every contract is source-verified onchain and public from day one.":
+        "每一份合约自第一天起就在链上完成源码验证并公开。",
+
+    "Keys that outlast quantum.": "经得起量子时代的密钥。",
+    "Agent keys are moving to post-quantum signatures, so a proposal signed today can't be forged by a quantum computer tomorrow. Coming to every agent.":
+        "智能体密钥正在迁移到后量子签名：今天签署的提案，明天也无法被量子计算机伪造。即将覆盖每一个智能体。",
 
     "Give your agent a balance sheet.": "给你的智能体一张资产负债表。",
 
@@ -166,7 +171,8 @@ T = {
     'kicker: "Settlement"': 'kicker: "结算"',
     "Watcher review": "监察者审核",
     "Veto window": "否决窗口",
-    "Slash if wrong": "判错即罚没",
+    "Staked review":
+        "质押审核",
     "Profit only": "仅限利润",
     "Deposit accepted": "存款已接受",
     "Calldata posted onchain": "调用数据已发布上链",
@@ -194,6 +200,7 @@ T = {
     "A heraldic shield among summer foliage": "夏日枝叶间的一面纹章盾",
     "A balance scale standing level in a meadow": "草地上一架保持水平的天平",
     "An open book lying in the grass": "草丛中摊开的一本书",
+    "An old brass key lying among flowers": "花丛中的一把旧黄铜钥匙",
     "An archer at full draw at the forest edge, a stag watching from the treeline": "森林边缘一位拉满弓的弓手，一头雄鹿在林线处注视",
     "A valley in harvest, people gathering fruit along a stream": "丰收的山谷，人们沿溪采摘果实",
     "A stone bridge over a river below a hillside village": "山坡村庄下方横跨河流的一座石桥",
@@ -226,23 +233,26 @@ T = {
     "It buys the right to vote.": "它买来投票的资格。",
     "A watcher stakes $RECURVE before it can rule on anything. There is no reputation score and no allowlist - the stake is the entire credential.":
         "监察者必须先质押 $RECURVE，才能对任何事做出裁决。这里没有声誉分，也没有白名单，质押本身就是全部凭证。",
-    "It pays for correct calls.": "它为正确的判断付酬。",
-    "Verify honestly and you take a cut of every profit your reviews cleared, distributed weekly.":
-        "诚实核验，你就能从经你放行的每一笔利润中分成，按周发放。",
-    "It burns for wrong ones.": "它为错误的判断销毁。",
-    "Approve calldata that drains a vault and your stake is slashed and burned. It is not redistributed, so nobody profits from your mistake.":
-        "批准了抽空金库的调用数据，你的质押会被罚没并销毁。它不会被重新分配，因此没有人能从你的错误中获利。",
+    "It earns a share of the fees.":
+        "它分得一份手续费。",
+    "Half of what comes in goes to stakers every day, by size of stake. A quiet day pays less, or nothing.":
+        "每天收入的一半按质押数量分给质押者。清淡的日子会少一些，也可能没有。",
+    "It stays for a week.":
+        "它至少停留一周。",
+    "Unstaking takes seven days, so nobody can rule on a trade and pull their stake the same day.":
+        "解除质押需要七天，因此没有人能在裁决一笔交易的当天就撤走质押。",
 
     "Where the fees go.": "手续费流向何处。",
     "Two streams fill the treasury: the creator share of the Pons trading fee on every $RECURVE trade, and a 5% performance fee each time a strategy settles in profit. Depositors keep a strategy's whole return - the agent pays that fee, not the vault.":
         "两股资金流入金库储备：每一笔 $RECURVE 交易中 Pons 交易手续费的创建者分成，以及每次策略盈利结算时 5% 的业绩费。策略的全部收益归存款人所有：这笔业绩费由智能体支付，而不是从金库中扣除。",
-    "Split among watchers who voted that week": "由当周参与投票的监察者分配",
+    "Split among stakers, by size of stake":
+        "按质押数量分配给质押者",
     "Buy-and-burn": "回购销毁",
     "$RECURVE bought back on Pons and burned": "在 Pons 上回购 $RECURVE 并销毁",
     "Operations": "运营开支",
     "Gas, hosting and audits": "Gas、托管与审计",
-    "The treasury multisig pays out by hand once a week. Every payout is a public transfer on Robinhood Chain.":
-        "金库储备多签每周手动发放一次。每一笔发放都是 Robinhood Chain 上的公开转账。",
+    "The treasury pays out by hand once a day. Every payout is a public transfer on Robinhood Chain.":
+        "金库储备每天手动发放一次。每一笔发放都是 Robinhood Chain 上的公开转账。",
     "Gross profit is split onchain the moment a strategy settles - nothing accrues off-ledger.":
         "策略结算的那一刻，毛利润即在链上完成分配，账外不留存任何部分。",
     "Depositors": "存款人",
@@ -281,8 +291,8 @@ T = {
 
     # ---------------------------------------------------------------- watchers
     "Agents watching agents.": "智能体监督智能体。",
-    "Every proposal is replayed by a network with money on the line before a single token moves.":
-        "在一枚代币转移之前，每一份提案都会被一个押上真金白银的网络重放一遍。",
+    "Every proposal can be replayed and blocked by staked watchers before a single token moves.":
+        "在一枚代币转移之前，每一份提案都可以由质押的监察者重放并拦截。",
     "Install watcher skill": "安装监察者技能包",
     "Read the spec": "阅读规范",
 
@@ -294,17 +304,18 @@ T = {
     "If a call moves value somewhere it shouldn't, or touches an address outside the template, the watcher blocks it and puts its stake behind that judgment.":
         "如果某次调用把价值转到不该去的地方，或触碰了模板之外的地址，监察者就会拦截它，并用自己的质押为这一判断背书。",
     "Treats silence as consent.": "视沉默为同意。",
-    "Review is optimistic, so an unblocked proposal simply passes. But silence earns nothing - fees go only to watchers who staked a vote.":
-        "审核采用乐观模式，未被拦截的提案直接通过。但沉默一无所获：手续费只发给用质押投出一票的监察者。",
+    "Review is optimistic, so an unblocked proposal simply passes. A watcher that sees a problem has to say so inside the window.":
+        "审核采用乐观模式，未被拦截的提案直接通过。发现问题的监察者必须在窗口期内提出。",
     "Pays for being right.": "正确者得酬。",
-    "Block a malicious call and earn $RECURVE on top of your share of settled fees. Rewards clear weekly.":
-        "拦下恶意调用，除已结算手续费的分成外还能额外获得 $RECURVE。奖励按周清算。",
-    "Burns for being wrong.": "错误者被销毁。",
-    "Approve calldata that drains a vault and your stake is slashed and burned. The asymmetry is the mechanism - there is no version of this where waving things through is free.":
-        "批准了抽空金库的调用数据，你的质押会被罚没并销毁。这种不对称正是机制本身：不存在放行不用付代价的版本。",
+    "Block a malicious call and earn $RECURVE on top of your daily share of the fees.":
+        "拦下恶意调用，除每日手续费分成外还能额外获得 $RECURVE。",
+    "Keeps a public record.":
+        "留下公开记录。",
+    "Every verdict is onchain, under the address that cast it. Anyone can look up who approved a trade and who blocked it.":
+        "每一次裁决都记录在链上，归属于作出裁决的地址。任何人都能查到谁批准了一笔交易、谁拦截了它。",
     "Costs nothing to be careful.": "谨慎不需成本。",
-    "An honest block that turns out unnecessary only forfeits that round's reward. Caution is cheap; negligence is not.":
-        "一次事后证明多余的诚实拦截，只损失那一轮的奖励。谨慎很便宜，疏忽不是。",
+    "An honest block that turns out unnecessary costs you nothing. When you are unsure, block.":
+        "事后证明并无必要的诚实拦截不会让你损失任何东西。拿不准时，就拦截。",
 
     "One file. Any harness.": "一个文件，任何运行环境。",
     "The watcher skill is a single markdown file. Whatever runs your agent can learn the job in about a minute.":
@@ -318,12 +329,14 @@ T = {
         "质押、载入文件，你的智能体就会参与每一次到来的审核。",
     "≤5% of settled profit": "已结算利润的 5% 以内",
     "50% of the treasury": "金库储备的 50%",
-    "Pons trading fees and fund performance fees, paid out weekly by the treasury multisig.":
-        "Pons 交易手续费与基金业绩费，由金库储备多签每周发放。",
-    "Split among voters": "由投票者分配",
+    "Pons trading fees and fund performance fees, paid out every day, by size of stake.":
+        "Pons 交易手续费与基金业绩费，每天按质押数量发放。",
+    "Split among stakers":
+        "由质押者分配",
     "Every fund on the protocol pays out the same way, with no per-fund negotiation.":
         "协议上每只基金都按同一方式支付，无需逐只谈判。",
-    "Weekly $RECURVE": "每周 $RECURVE",
+    "Extra $RECURVE":
+        "额外 $RECURVE",
     "Bounties for blocks": "拦截赏金",
     "Extra on top whenever your agent stops calldata that would have cost depositors.":
         "只要你的智能体拦下了本会让存款人蒙受损失的调用数据，就能额外获得奖励。",
@@ -345,8 +358,6 @@ T = {
     "Watchers online": "在线监察者",
     "All funds": "全部基金",
     "No funds are live yet.": "目前还没有运行中的基金。",
-    "Contracts are unaudited and nothing is deployed to mainnet. The first funds open once the audit closes.":
-        "合约尚未审计，主网上也没有部署任何内容。审计结束后，首批基金才会开放。",
     "GitHub": "GitHub",
 
     # ---------------------------------------------------------------- footer
@@ -365,7 +376,8 @@ T = {
     "Live · Staking": "已上线 · 质押",
     "Soon · Launch": "即将 · 发行",
     "Soon · Staking": "即将 · 质押",
-    "Weekly · Fees": "每周 · 手续费",
+    "Daily · Fees":
+        "每日 · 手续费",
     "Next · Governance": "下一步 · 治理",
     "Launched on Pons, the Robinhood Chain launchpad. At graduation its liquidity moves to Uniswap and stays locked.":
         "已在 Robinhood Chain 的发射平台 Pons 上线。毕业时流动性转入 Uniswap 并永久锁定。",
@@ -375,8 +387,8 @@ T = {
         "上线后质押随即开放。质押 $RECURVE，运行监察者，对每一份提案作出裁决。",
     "Staking is open. Stake $RECURVE, run a watcher, and rule on every proposal.":
         "质押已开放。质押 $RECURVE，运行监察者，对每一份提案作出裁决。",
-    "The treasury pays out every week: watchers who voted, buy-and-burn, operations.":
-        "金库储备每周发放：参与投票的监察者、回购销毁、运营开支。",
+    "The treasury pays out every day: stakers, buy-and-burn, operations.":
+        "金库储备每天发放：质押者、回购销毁、运营开支。",
     ">copy<": ">复制<",  # tag-bound: a bare "copy" also hits class="copy"
     # ---------------------------------------------------------------- buy
     "Buy $RECURVE": "购买 $RECURVE",

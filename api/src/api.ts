@@ -1,7 +1,7 @@
 import express from "express";
 import {POLL_MS, parseVaults} from "./chain.js";
 import {pool} from "./db.js";
-import {RANGE_KEYS, resolveRange} from "./history.js";
+import {bucketSeconds, RANGE_KEYS, resolveRange} from "./history.js";
 import {indexerStatus} from "./indexer.js";
 
 export function createApi(): express.Express {
@@ -85,23 +85,35 @@ export function createApi(): express.Express {
     }
   });
 
-  /** Equity curve, bucketed per range (see history.ts). */
+  /**
+   * Equity curve, bucketed per range (see history.ts). Each point is the last
+   * snapshot in its bucket, so a withdrawal or a loss shows as soon as it is in;
+   * the highest would hide it until the bucket is over, a day on "all".
+   */
   app.get("/funds/:slug/history", async (req, res, next) => {
     try {
       const s = resolveRange(req.query.range);
       if (!s) return res.status(400).json({error: "bad range", allowed: RANGE_KEYS});
 
+      const age = await pool.query(
+        `SELECT extract(epoch FROM now() - min(sn.taken_at))::float8 AS seconds
+         FROM snapshots sn
+         JOIN funds f ON f.vault = sn.vault
+         WHERE f.slug = $1 AND sn.taken_at > now() - $2::interval`,
+        [req.params.slug, s.interval],
+      );
+      const bucket = bucketSeconds(s, age.rows[0]?.seconds ?? 0);
+
       const {rows} = await pool.query(
         `SELECT
-           to_timestamp(floor(extract(epoch FROM sn.taken_at) / extract(epoch FROM $3::interval))
-             * extract(epoch FROM $3::interval)) AS t,
-           max(sn.total_assets) AS total_assets,
-           max(sn.share_price)  AS share_price
+           to_timestamp(floor(extract(epoch FROM sn.taken_at) / $3::float8) * $3::float8) AS t,
+           (array_agg(sn.total_assets ORDER BY sn.taken_at DESC, sn.block_number DESC))[1] AS total_assets,
+           (array_agg(sn.share_price  ORDER BY sn.taken_at DESC, sn.block_number DESC))[1] AS share_price
          FROM snapshots sn
          JOIN funds f ON f.vault = sn.vault
          WHERE f.slug = $1 AND sn.taken_at > now() - $2::interval
          GROUP BY 1 ORDER BY 1`,
-        [req.params.slug, s.interval, s.bucket],
+        [req.params.slug, s.interval, bucket],
       );
       res.json({range: s.key, points: rows});
     } catch (e) {

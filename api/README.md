@@ -49,25 +49,13 @@ PORT               default 3000
 Both networks live in the `NETWORKS` record in `src/chain.ts`, so switching is a
 `CHAIN_ID` change and nothing else: the chain name and the RPC endpoint follow
 the id. `RPC_URL` is only needed to point at a different endpoint for that
-network. Mainnet is the default; the Recurve contracts that exist today are on
-testnet (46630), so a mainnet run indexes nothing until there is a mainnet
-deploy — set `CHAIN_ID=46630` with the testnet `DEPLOY_BLOCK` and `VAULTS` (see
-`.env.example`) to index the live fund.
+network. Mainnet is the default and is where the fund is; `.env.example` has the testnet
+block (46630).
 
-### Before you push this change
-
-**The deployed Railway service indexes the testnet fund, and its variables live
-in the Railway dashboard, not in this repo.** Changing the code default does not
-touch a variable Railway sets explicitly — but if `CHAIN_ID`, `RPC_URL`,
-`VAULTS`, and `DEPLOY_BLOCK` are *not* all set there, the next deploy picks up
-the new mainnet default and starts indexing a chain with no Recurve contracts.
-The failure is silent: the rows already in Postgres stay, so `/funds` keeps
-serving the fund frozen at its last testnet snapshot while no new ones are
-written, and `/health` still reads green. Worse if `VAULTS` is set there but
-`CHAIN_ID` is not — the testnet vault and governor addresses point at unrelated
-third-party contracts on mainnet 4663, so the indexer would be reading a
-stranger's contract. Open the service's Variables tab and confirm all four are
-set before pushing.
+Set `CHAIN_ID`, `VAULTS` and `DEPLOY_BLOCK` together. An address from one chain points at
+an unrelated contract on the other, and the indexer would read a stranger's contract
+without an error. On our server `deploy/write-env.mjs` writes all of them from the one
+addresses file.
 
 Vaults come from an env string rather than a config file, so adding a fund is a
 variable change instead of a redeploy.
@@ -142,7 +130,7 @@ importing module's body — so loading the file any later would build the pool
 with no `DATABASE_URL`. Railway injects variables directly and ships no `.env`,
 where this is a no-op.
 
-To index the live testnet fund rather than an empty mainnet, use the testnet
+To index the testnet fund instead of the mainnet one, use the testnet
 block in `.env.example` (`CHAIN_ID=46630` and the three addresses). Set
 `DEPLOY_BLOCK` to the block *before* the deploy: the first scan starts at
 `DEPLOY_BLOCK + 1`.

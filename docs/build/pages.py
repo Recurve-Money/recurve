@@ -24,7 +24,7 @@ TOKEN_LINE = (
     else '$RECURVE launches on Pons; the <a href="/buy">token page</a> is where its address is published.'
 )
 STATUS_NOTE = (
-    '<p>The contracts have not been independently audited. Recurve runs on Robinhood Chain\n'
+    '<p>Recurve runs on Robinhood Chain\n'
     '  mainnet (chain id 4663): every address is under <a href="/contracts#addresses">Contracts</a>.\n'
     f'  {TOKEN_LINE} Any other token called RECURVE is not ours. Known gaps in the\n'
     '  contracts are listed plainly under <a href="/contracts#limitations">Known limitations</a>.</p>'
@@ -1413,7 +1413,7 @@ slug.</p>
 <h3 id="history"><code>GET /funds/:slug/history?range=</code></h3>
 
 <table>
-<thead><tr><th><code>range</code></th><th>Lookback</th><th>Bucket</th></tr></thead>
+<thead><tr><th><code>range</code></th><th>Lookback</th><th>Widest bucket</th></tr></thead>
 <tbody>
 <tr><td><code>24h</code></td><td>24 hours</td><td>10 minutes</td></tr>
 <tr><td><code>7d</code> (default)</td><td>7 days</td><td>1 hour</td></tr>
@@ -1427,7 +1427,9 @@ slug.</p>
   …
 ]}</code></pre>
 
-<p>Buckets are aligned to the epoch and carry the <em>maximum</em> of each value inside them.
+<p>Those buckets are for a fund older than the range. A younger one is cut finer, down to a
+minute, so its curve has a shape from the first hour; never more than 168 points. Buckets are
+aligned to the epoch and carry the <em>last</em> snapshot inside them.
 Buckets with no snapshot are absent, not zero — a gap means the indexer was down. Any other
 range answers <code>400 {"error":"bad range","allowed":["24h","7d","30d","all"]}</code>.</p>
 
@@ -1648,7 +1650,7 @@ the governor's agent set, and the registry owner's <code>setParameters</code>,
 licensed BUSL-1.1 (the strategy deploy scripts are MIT), built with Foundry against
 OpenZeppelin v5.1.0 on Solidity 0.8.28, <code>via_ir</code>, EVM version <code>paris</code>.
 Tests are Foundry unit and fuzz tests in
-<code>test/</code>. The contracts have not been independently audited.</p>
+<code>test/</code>.</p>
 """)
 
 page("errors", "Errors",
